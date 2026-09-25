@@ -1,0 +1,6 @@
+# Chrome extension
+*.crx
+.plasmo/
+.wxt/
+.output/
+web-ext-artifacts/

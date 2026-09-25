@@ -1,0 +1,26 @@
+# Git
+.git
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.env
+*.pem
+*.key
+*client_secret*.json
+*service-account*.json
+
+# Volume mounts & runtime data
+volumes/
+
+# Local AI agent state
+.claude/
+.gemini/
+.cursor/
+.codegraph/
+
+# Documentation
+docs/
