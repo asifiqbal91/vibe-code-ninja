@@ -47,6 +47,14 @@ The rule: **every topic has exactly one owner.** Other docs may reference it but
 | Undo / irreversible action rules | UX.md          | —                                          | Single owner                                     |
 | Empty/loading state policy       | UX.md          | DESIGN.md (visual treatment)               | UX = behavior; DESIGN = appearance               |
 | PII fields                       | SECURITY.md    | SCHEMA.md (column-level marker)            | SECURITY owns inventory; SCHEMA marks columns    |
+| Config/env variable inventory    | Env template   | ARCHITECTURE.md (config notes), SECURITY.md (BP-04) | Names + classification, never values    |
+| Enforcement checks (hooks, CI)   | TESTING.md#ci  | AGENTS.md (commands)                       | AGENTS.md owns the commands                      |
+| Deployment settings (intended vs observed) | ARCHITECTURE.md | SECURITY.md (BP-08)              | Observed is `unverified` until seen              |
+| Best-practice rule adoption (`BP-NN`) | SECURITY.md Hard Rules | DECISIONS.md (declines)           | Declines in DECISIONS.md; the catalog lives in the skill |
+| Config/env variable inventory    | Env template   | ARCHITECTURE.md (config notes), SECURITY.md (secrets) | Names + classification, never values |
+| Enforcement checks (hooks, CI)   | TESTING.md#ci  | AGENTS.md (commands)                       | AGENTS.md owns the commands                      |
+| Deployment settings (intended vs observed) | ARCHITECTURE.md | SECURITY.md (exposure / non-indexable) | Observed is `unverified` until seen              |
+| Best-practice rule adoption (`BP-NN`) | SECURITY.md Hard Rules | DECISIONS.md (declines)           | Declines in DECISIONS.md; the catalog lives in the skill |
 
 ## How to use this table
 

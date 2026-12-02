@@ -49,6 +49,14 @@ For each doc, sample claims most likely to drift. Do NOT read end to end.
 
 Pick 2–3 claims per doc. Don't go deeper.
 
+### Step 2b — Best-practice baseline pass
+
+Load only the needed rows from `references/best-practices.md`:
+
+1. **Coverage.** Check `docs/SECURITY.md` Hard Rules and `docs/DECISIONS.md` to classify each `BP-01`…`BP-13` rule as adopted, declined, or neither. Report each "neither" rule as `[MISSING]` so older projects learn about new rules.
+2. **Sample.** Run the AUDIT sample for all adopted rules, plus `BP-01`, `BP-02`, and `BP-05` regardless of adoption.
+3. **Report** under `## Best-practice baseline`, with the rule ID first.
+
 ### Step 3 — Produce the report
 
 Format:
@@ -71,7 +79,8 @@ Format:
 Status values:
 - `[OK]` — doc claim matches code
 - `[STALE]` — doc claims X but code does Y; one-line summary including file:line evidence
-- `[MISSING]` — code does X but no doc covers it; one-line summary
+- `[MISSING]` — code does X but no doc covers it, or a baseline rule is neither adopted nor declined; one-line summary
+- `[FAIL]` — violates an adopted hard rule or `BP-01`/`BP-02`/`BP-05`, with `file:line` evidence and no secret values
 
 ### Step 4 — Surface, do not auto-fix
 
@@ -99,3 +108,4 @@ If a project's docs are well-maintained via diligent UPDATE passes, AUDIT will f
 - Does not run anti-drift checks (those are CONSULT's job)
 - Does not deep-read any doc — sampling only
 - Does not produce a report longer than the issues warrant
+- Does not adopt baseline rules

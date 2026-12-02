@@ -71,6 +71,10 @@ These docs anchor the project. INIT creates them first.
 | Email / notification change   | `UX.md#notifications` + `BRAND.md#voice-rules`                                                |
 | Test for new feature          | `TESTING.md#what-to-test` + `TESTING.md#conventions`                                          |
 | New CI step                   | `TESTING.md#ci` + `AGENTS.md#commands`                                                        |
+| New/changed env or config variable | Env template + `SECURITY.md#hard-rules` + `references/best-practices.md` (BP-03, BP-04)  |
+| Local setup / seed data       | `AGENTS.md#commands` + `references/best-practices.md` (BP-11)                                 |
+| New/changed env or config variable | Env template + `SECURITY.md#hard-rules` + `references/best-practices.md` (BP-03, BP-04)  |
+| Local setup / seed data       | `AGENTS.md#commands` + `references/best-practices.md` (BP-11)                                 |
 
 ### Conversational signals
 
@@ -84,6 +88,8 @@ These docs anchor the project. INIT creates them first.
 | "Why does X work this way"                    | `DECISIONS.md` + `ARCHITECTURE.md#patterns-we-use`                |
 | "Is this consistent with our brand"           | `BRAND.md#voice-rules` + `DESIGN.md#patterns`                     |
 | "Is this allowed by our security rules"       | `SECURITY.md#hard-rules`                                          |
+| "sync best practices", "adopt the baseline"   | `references/update.md#baseline-sync-existing-projects` + `SECURITY.md#hard-rules` |
+| "sync best practices", "adopt the baseline"   | `references/update.md#baseline-sync-existing-projects` + `SECURITY.md#hard-rules` |
 
 ## Anti-patterns (do not do these)
 

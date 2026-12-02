@@ -10,10 +10,16 @@ These rules are **absolute**. Violating any of them requires a `DECISIONS.md` en
 2. **Never** trust client-side validation as a security control. Always re-validate at the trust boundary.
 3. **Never** string-concatenate SQL or shell commands. Always use parameterized queries / safe APIs.
 4. **Always** validate every input at the API boundary, before any business logic runs.
-5. **Always** enforce authorization at the data layer (access policies / RBAC), not only at the API layer.
+5. **Always** enforce authorization server-side or at the data layer (access policies / RBAC), and never bypass documented architecture boundaries. (BP-06)
 6. **Never** disable security middleware, CSP, or HTTPS for "local convenience" in any path that ships.
-7. **Never** commit secrets to the repo. Use `.env.example` as the template and a secrets manager for real values.
-8. TODO(<owner>): add project-specific hard rules.
+7. **Never** commit secrets to the repo. Use `.env.example` as the template and a secrets manager for real values. (BP-01)
+8. **Never** ship secrets or privileged credentials in anything delivered to a client (browser storage, client bundles, mobile apps, or public-prefixed env vars). (BP-02)
+9. **Never** hardcode environment-specific values or fallbacks (URLs, domains, IDs, credentials, `value || "default"`); fail fast on missing required config and disable optional features cleanly. (BP-03)
+10. **Always** maintain config parity: declare every consumed variable in the env template with a comment (purpose, required/optional, public/secret), with no unused variables or dynamic key lookups. (BP-04)
+11. **Always** derive privileges from server-controlled sources only — never from user-editable data or client-sent claims. (BP-05)
+12. **Always** rate-limit exposed endpoints in proportion to their cost and sensitivity, keyed on a trusted client identity that respects proxy boundaries. (BP-07)
+13. **Always** write behaviour tests for security boundaries (authorized allowed, unauthorized denied) and add a regression test for every security fix. (BP-09)
+14. TODO(<owner>): add project-specific hard rules. Remove any `BP-NN` rule above that does not apply and record why in `DECISIONS.md` with its ID.
 
 Hard rule violations stop the agent in CONSULT mode. They cannot be "worked around" without a formal decision.
 

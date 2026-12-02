@@ -1,11 +1,11 @@
 ---
 name: project-ninja
-description: Maintain alignment between code and project documentation across AGENTS.md, CLAUDE.md, GEMINI.md, README.md, .editorconfig, and the docs/ folder (PRODUCT, ARCHITECTURE, API, DATABASE, SCHEMA, DESIGN, BRAND, UX, COMPONENTS, DECISIONS, SECURITY, TESTING). Stack-agnostic. Use at session start for token-efficient routing, before feature changes to prevent scope drift, and after merges to update docs. Also generates, revises, and audits repository .gitignore, .dockerignore, and .editorconfig files tailored to the repo without global rule bloat, consulting standard best practices with engineering judgment. Trigger on align, drift, scope, documentation, project setup, init, update docs, refactor, feature add/remove, "is this in scope", "did we decide", "what's the convention", deleting code, gitignore, dockerignore, editorconfig, "format rules", "code style", "generate gitignore", "update gitignore", "what shouldn't be committed", leaked keys, or agent files (.claude, .cursor, .aider, .specstory) in git.
+description: Maintain alignment between code and project documentation across AGENTS.md, CLAUDE.md, GEMINI.md, README.md, .editorconfig, and docs/ (PRODUCT, ARCHITECTURE, API, DATABASE, SCHEMA, DESIGN, BRAND, UX, COMPONENTS, DECISIONS, SECURITY, TESTING). Stack-agnostic. Use at session start for token-efficient routing, before feature changes to prevent scope drift, and after merges to update docs. Also generates, revises, and audits tailored .gitignore, .dockerignore, and .editorconfig files without bloat. Trigger on align, drift, scope, documentation, project setup, init, update docs, refactor, feature add/remove, "is this in scope", "did we decide", "what's the convention", deleting code, gitignore, dockerignore, editorconfig, "format rules", "code style", "generate gitignore", "update gitignore", "what shouldn't be committed", leaked keys, agent files (.claude, .cursor, .aider, .specstory) in git, "best practices", "sync best practices", "hardcoded config", or "config fallbacks".
 ---
 
 # project-ninja
 
-Keeps a project's code and canonical docs in sync without burning tokens. Stack-agnostic.
+Keeps a project's code and canonical docs in sync without burning tokens, and proposes stack-agnostic best practices. Stack-agnostic — never carries stack-specific rules.
 
 ## Mandatory pre-flight (every invocation)
 
@@ -18,13 +18,14 @@ Before doing anything else, complete these three steps in order. Do not skip.
 | New project, or repo missing AGENTS.md     | INIT      | `references/init.md`                                 |
 | About to write/change/delete code          | CONSULT   | `references/consult.md` + `references/routing.md`    |
 | Just finished merging a change             | UPDATE    | `references/update.md` + `references/cross-references.md` |
+| Bring an existing project up to the best-practice baseline | UPDATE (baseline sync) | `references/update.md#baseline-sync-existing-projects` |
 | Periodic health check, doc feels stale     | AUDIT     | `references/audit.md`                                |
 
 CONSULT self-triggers on non-trivial code requests (adding/removing exports, routes, pages, tables, env vars, or dependencies). It does NOT self-trigger on trivial changes (rename a local variable, fix a typo, reformat).
 
 If the change is purely internal (rename a local variable, fix a typo, reformat) → skip CONSULT entirely. Just do it.
 
-**Step 2 — INIT guard.** If you matched INIT but `AGENTS.md` already exists at repo root, STOP. Surface to the user: *"AGENTS.md already exists. INIT is a one-time scaffold. Did you mean UPDATE (after a change) or AUDIT (drift check)?"* Do not proceed without explicit confirmation that the user really wants to re-run INIT.
+**Step 2 — INIT guard.** If you matched INIT but `AGENTS.md` already exists at repo root, STOP. Surface to the user: *"AGENTS.md already exists. INIT is a one-time scaffold. Did you mean UPDATE (after a change or baseline sync) or AUDIT (drift check)?"* Do not proceed without explicit confirmation that the user really wants to re-run INIT.
 
 **Step 3 — Load only the reference for your matched mode.** Do not pre-load the others. Each reference contains the full procedure for that mode.
 
@@ -131,6 +132,7 @@ Load only the one(s) needed for your matched mode:
 - `references/consult.md` — CONSULT procedure (anti-drift checks before code)
 - `references/update.md` — UPDATE procedure (surgical edits after a change)
 - `references/audit.md` — AUDIT procedure (drift check, read-only)
+- `references/best-practices.md` — stack-agnostic baseline proposals `BP-01`…`BP-13` (loads only in CONSULT check F, AUDIT baseline pass, INIT security rules, and UPDATE baseline sync)
 - `references/gitignore-policy.md` — .gitignore policy and rules (loaded for gitignore hygiene in INIT, UPDATE, AUDIT)
 - `references/agent-files.md` — catalog of agent files and classification (loaded for agent file hygiene)
 - `references/routing.md` — task → doc mapping (loaded by CONSULT and UPDATE)

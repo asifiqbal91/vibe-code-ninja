@@ -62,6 +62,36 @@ These four checks are why CONSULT exists. Do not skip them, and do not approxima
 - Do not silently create it — wait for user confirmation. If confirmed, scaffold from `templates/.editorconfig`, adapting indent style/size to what the codebase already uses.
 - If `.editorconfig` exists, ensure all code you generate in Step 4 conforms to its rules.
 
+**F. Best-practice guard (when relevant):**
+- Run this check **only** when the task touches config/env vars, secrets, auth or permissions, data writes, a new endpoint, deployment or indexing, or local setup/seed data. Otherwise skip it and do not load `references/best-practices.md`.
+- When it applies, read only the matching rows in `references/best-practices.md` and check status in `docs/SECURITY.md` Hard Rules / `docs/DECISIONS.md`:
+
+| Rule status | Behaviour |
+|---|---|
+| **Adopted** | Hard stop, like check B |
+| **Declined** | Skip silently |
+| **Neither** | Advisory. Surface: *"This change would <violate BP-NN: …>. Options: (a) do it the baseline way: <how>, (b) proceed and record an exception in DECISIONS.md, (c) adopt BP-NN as a project hard rule. Which?"* |
+
+**F. Best-practice guard (`references/best-practices.md`, when relevant):**
+- Run it only when the task touches config/env vars, secrets, auth or permissions, data writes, a new endpoint, deployment or indexing, or local setup/seed data. Otherwise skip it and don't load the catalog.
+- Read only the matching rows in `references/best-practices.md`. How to treat each rule:
+
+| Rule status | Behaviour |
+|---|---|
+| **Adopted** | Hard stop, like check B |
+| **Declined** | Skip silently |
+| **Neither** | Advisory. Surface: *"This change would <violate BP-NN: …>. Options: (a) do it the baseline way: <how>, (b) proceed and record an exception in DECISIONS.md, (c) adopt BP-NN as a project hard rule. Which?"* |
+
+**F. Best-practice guard (when relevant):**
+- Run this check **only** when the task touches config/env vars, secrets, auth or permissions, data writes, a new endpoint, deployment or indexing, or local setup/seed data. Otherwise skip it and do **not** load `references/best-practices.md`.
+- Read only the matching rows from `references/best-practices.md`, then check each rule's status in `docs/SECURITY.md` Hard Rules and `docs/DECISIONS.md`:
+
+| Rule status | Behaviour |
+|---|---|
+| **Adopted** (listed in `SECURITY.md` Hard Rules with `(BP-NN)`) | Hard stop, like check B |
+| **Declined** (recorded in `DECISIONS.md` with `BP-NN`) | Skip silently |
+| **Neither** | Advisory. Surface: *"This change would <violate BP-NN: …>. Options: (a) do it the baseline way: <how>, (b) proceed and record an exception in DECISIONS.md, (c) adopt BP-NN as a project hard rule. Which?"* |
+
 ### Step 4 — Proceed with code
 
 Now write/modify code. The docs gave you scope + conventions + decisions. Apply them.
@@ -77,7 +107,7 @@ Most CONSULT sessions don't need it. Read it when:
 - The user asks about a drift type by name
 - You're investigating recurring drift in a project (this is closer to AUDIT territory)
 
-For 90% of CONSULT sessions, the four checks above are sufficient.
+For 90% of CONSULT sessions, the checks above are sufficient.
 
 ## Token usage notes
 
@@ -96,3 +126,6 @@ If you find yourself loading more than 3 docs, stop and re-check the routing tab
 - Does not run AUDIT-style sampling
 - Does not load templates
 - Does not pre-load other reference files "in case they're needed"
+- Loads `references/best-practices.md` only when check F applies (and reads only the matching rows)
+- Does not load `references/best-practices.md` unless check F applies
+- Does not load `references/best-practices.md` unless check F applies (and then reads only matching rows)

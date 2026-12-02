@@ -18,6 +18,16 @@ These rules are the agent's first read every session. Keep this list short — 5
 9. **Do** run and conform to the project's linter and formatter commands (e.g., ESLint, Prettier, Biome, Ruff) before declaring work complete to ensure code style parity between human developers and AI coding agents.
 10. TODO(<owner>): add project-specific absolute rules. Examples: "Don't import from `lib/internal/*` outside its module", "Always run `pnpm typecheck` before claiming code is complete."
 
+## Safety boundaries
+
+- **Ask the owner first:** pushing, opening or merging PRs, `--no-verify`, force-push, rewriting history, writing to production data or hosted settings, rotating or revoking keys, and removing access that could lock someone out.
+- **Always:** preserve uncommitted changes you didn't make (stop if they overlap your task); never print or commit secret values, and read env files by name only; flag problems outside the current task separately instead of fixing them silently; record unobserved hosted settings as `unverified`.
+
+## Safety boundaries
+
+- **Ask the owner first:** pushing, opening or merging PRs, `--no-verify`, force-push, rewriting history, writing to production data or hosted settings, rotating or revoking keys, and removing access that could lock someone out.
+- **Always:** preserve uncommitted changes you didn't make (stop if they overlap your task); never print or commit secret values, and read env files by name only; flag problems outside the current task separately instead of fixing them silently; record unobserved hosted settings as `unverified`.
+
 ## Stack
 
 - Language(s): TODO(<owner>)

@@ -22,6 +22,15 @@ Most code changes do NOT require doc updates. Updating docs for trivial changes 
 | Doc structure, contributing, support, or license  | Yes — README.md (surgical update to relevant section) |
 | Code formatting or editor style change            | Yes — .editorconfig, AGENTS.md |
 | Secrets, agent local state, or build artifacts    | Yes — .gitignore (surgical update to relevant section) |
+| Env/config variable added, removed, or renamed    | Yes — env template (with classification comment), ARCHITECTURE.md (config notes, if present) |
+| Check, hook, or CI job added/changed              | Yes — AGENTS.md#commands, TESTING.md#ci |
+| Hosting or deployment setting changed             | Yes — ARCHITECTURE.md (intended vs observed; observed is `unverified` until seen) |
+| Env/config variable added, removed, or renamed    | Yes — env template (with classification comment), plus ARCHITECTURE.md config notes if they exist |
+| Check, hook, or CI job added or changed           | Yes — AGENTS.md#commands and TESTING.md#ci |
+| Hosting or deployment setting changed             | Yes — ARCHITECTURE.md (intended vs observed; observed is `unverified` until seen) |
+| Env/config variable added, removed, or renamed    | Yes — env template (classification comment), ARCHITECTURE.md (config notes, if present) |
+| Check, hook, or CI job added/changed              | Yes — AGENTS.md#commands, TESTING.md#ci |
+| Hosting or deployment setting changed             | Yes — ARCHITECTURE.md (intended vs observed; observed is `unverified` until seen) |
 
 If none of the trigger rows apply, skip UPDATE entirely.
 
@@ -77,6 +86,18 @@ For the docs you updated, look up each in the `Cross-referenced by` column of cr
 
 List the cross-references you checked, even when none needed updating, so the user can verify nothing was missed.
 
+## Baseline sync (existing projects)
+
+Runs when the user asks to sync or adopt best practices, or to act on `[MISSING]` findings from an audit. INIT won't re-run while `AGENTS.md` exists, so this is the only path for existing projects.
+
+1. Load `references/best-practices.md`, `docs/SECURITY.md` Hard Rules, and `docs/DECISIONS.md`. Find the rules that are neither adopted nor declined.
+2. Present them **one at a time**: adopt, decline, or skip.
+3. **Adopt:** surgically append the rule to `docs/SECURITY.md` Hard Rules with its `(BP-NN)` tag. If that file doesn't exist, ask before creating it; never create a stub. Report any existing violations as follow-ups and don't fix them here.
+4. **Decline:** append a `DECISIONS.md` entry naming the `BP-NN` ID, the reason, and the consequences.
+5. **Skip:** change nothing.
+
+Baseline sync changes docs only. Fixes are coding work and go through CONSULT.
+
 ### Step 6 — PRODUCT.md scope guard
 
 If the change implies a scope addition to PRODUCT.md, get explicit user confirmation before adding. Don't quietly expand scope in UPDATE mode any more than in CONSULT mode.
@@ -96,6 +117,32 @@ Cross-references checked (no updates needed):
 - README.md (documentation links verified)
 ```
 
+## Baseline sync (existing projects)
+
+Runs when the user asks to sync or adopt best practices, or to act on `[MISSING]` findings from an audit. INIT won't re-run while `AGENTS.md` exists, so this is the only path for existing projects.
+
+1. Read `references/best-practices.md` and compare against `docs/SECURITY.md` Hard Rules and `docs/DECISIONS.md` to find rules that are neither adopted nor declined.
+2. Present them **one at a time**: adopt, decline, or skip.
+3. **Adopt:** surgically append the rule to `docs/SECURITY.md` Hard Rules with its `(BP-NN)` tag. If that file doesn't exist, ask before creating it; never create a stub. Report any existing violations as follow-ups and don't fix them here.
+4. **Decline:** append a `DECISIONS.md` entry naming the `BP-NN` ID, the reason, and the consequences.
+5. **Skip:** change nothing.
+
+Baseline sync changes docs only. Fixes are coding work and go through CONSULT.
+
+## Baseline sync (existing projects)
+
+Run this when the user asks to sync or adopt best practices, or to act on `[MISSING]` findings from an audit. INIT won't re-run while `AGENTS.md` exists, so this is the only path for existing projects.
+
+Load `references/best-practices.md` and run:
+
+1. **Find gaps.** Identify the `BP-NN` rules that are neither adopted in `docs/SECURITY.md` Hard Rules nor declined in `docs/DECISIONS.md`.
+2. **Present one at a time.** For each rule, ask the user to **adopt**, **decline**, or **skip**.
+3. **Adopt:** surgically append the rule to `docs/SECURITY.md` Hard Rules with its `(BP-NN)` tag. If `docs/SECURITY.md` does not exist, ask before creating it; never create a stub. Report any existing violations as follow-ups and do not fix them here.
+4. **Decline:** append a `docs/DECISIONS.md` entry naming the `BP-NN` ID, the reason, and the consequences.
+5. **Skip:** change nothing.
+
+Baseline sync changes docs only. Fixes are coding work and go through CONSULT.
+
 ## Token usage notes
 
 A typical UPDATE session loads:
@@ -114,3 +161,6 @@ Total: usually 200–350 lines per session. Most UPDATE sessions touch 1 doc + 1
 - Does not silently expand PRODUCT.md scope
 - Does not rewrite CLAUDE.md or GEMINI.md beyond their pointer-line role
 - Does not add duplicate sections to README.md
+- Does not adopt baseline rules without per-rule user approval
+- Does not adopt baseline rules without per-rule user approval
+- Does not adopt baseline rules without per-rule user approval

@@ -77,9 +77,11 @@ project-ninja/
 │   ├── consult.md                 # CONSULT procedure (anti-drift checks)
 │   ├── update.md                  # UPDATE procedure (surgical edits)
 │   ├── audit.md                   # AUDIT procedure (drift check)
+│   ├── best-practices.md          # stack-agnostic baseline proposals (BP-01..BP-13)
 │   ├── routing.md                 # task → doc:section mapping
 │   ├── workflows.md               # extended procedures & failure mode fixes
 │   ├── anti-drift.md              # drift-pattern detail (rarely needed)
+│   ├── best-practices.md          # stack-agnostic baseline (BP-01..BP-13)
 │   └── cross-references.md        # ownership table
 └── templates/                     # 19 minimal stack-agnostic templates
     ├── .editorconfig

@@ -25,3 +25,11 @@
 **Context:** Project scaffolded with the `project-ninja` skill.
 **Decision:** Establish `AGENTS.md` and `docs/` as the canonical source of truth for AI agent context. Cross-references owned per `project-ninja/references/cross-references.md`.
 **Consequences:** All AI tools (Antigravity, Claude Code, Cursor, Codex) read `AGENTS.md`. Decisions affecting the codebase land here.
+
+## 0002 — Project Ninja best practices
+
+**Date:** 2026-12-02
+**Status:** Accepted
+**Context:** Project Ninja needed to enforce engineering and security best practices in addition to keeping docs aligned with code. Stack-specific rules (e.g., Next.js, Supabase, PostHog, Vercel, RLS) came up during design and were excluded to preserve Project Ninja's strictly stack-agnostic scope.
+**Decision:** Add a stack-agnostic baseline catalog (`project-ninja/references/best-practices.md`, `BP-01`…`BP-13`) as proposals that bind a project only when adopted in `docs/SECURITY.md` Hard Rules `(BP-NN)` or declined in `docs/DECISIONS.md`, loaded only in CONSULT check F, AUDIT baseline pass, INIT security rules, and UPDATE baseline sync.
+**Consequences:** Stack-level enforcement lives in each project's own `docs/SECURITY.md`, `docs/DECISIONS.md`, and checks; existing projects receive new baseline rules via UPDATE baseline sync.

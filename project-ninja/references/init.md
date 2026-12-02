@@ -63,7 +63,20 @@ Don't batch-create. For each, ask one at a time:
 - docs/API.md — ask if backend exists
 - docs/DATABASE.md, docs/SCHEMA.md — ask if DB exists
 - docs/COMPONENTS.md — ask if there's a component library
-- docs/SECURITY.md — strongly recommended for any production app (technical threat model and hard rules; links with root `SECURITY.md`)
+- docs/SECURITY.md — strongly recommended for any production app (technical threat model and hard rules; links with root `SECURITY.md`). The template's Hard Rules carry `BP-NN` tags; keep only the rules that apply, ask about any whose relevance is unclear, and never add stack-specific rules from the skill.
+  - **Enforcement question (ask once after `docs/SECURITY.md`):** *"Install a pre-commit secret scan and a matching CI check? (BP-01, BP-10)"*
+    - If **yes:** use a pinned scanner with redacted output added through the project's own tooling; chain existing hooks and never overwrite them; document activation in `AGENTS.md#commands`; prove it works with a scanner-documented synthetic token then remove it (never commit the fixture); only add CI if the project already has CI or the user approves creating it.
+    - If **no:** record nothing; AUDIT will report `BP-10` as `[MISSING]` later.. The template's Hard Rules carry `(BP-NN)` tags from `references/best-practices.md`. Keep only the rules that apply, ask about any whose relevance is unclear, and never add stack-specific rules from the skill.
+  - **Enforcement question** (ask once after `docs/SECURITY.md`): *"Install a pre-commit secret scan and a matching CI check? (BP-01, BP-10)"* If yes:
+    - use a pinned scanner with redacted output, added through the project's own tooling;
+    - chain existing hooks, never overwrite them;
+    - document activation in `AGENTS.md#commands`;
+    - prove it works with a scanner-documented synthetic token, then remove it; never commit the fixture;
+    - only add CI if the project already has CI or the user approves creating it.
+    If no, record nothing; AUDIT will report `BP-10` as `[MISSING]` later.. The template's Hard Rules carry `BP-NN` tags: keep only the rules that apply, ask about any whose relevance is unclear, and never add stack-specific rules from the skill.
+  - After `docs/SECURITY.md`, ask once: *"Install a pre-commit secret scan and a matching CI check? (BP-01, BP-10)"*
+    - If **yes**: use a pinned scanner with redacted output added through the project's own tooling; chain existing hooks and never overwrite them; document activation in `AGENTS.md#commands`; prove it works with a scanner-documented synthetic token and then remove it (never commit the fixture); only add CI if the project already has CI or the user approves creating it; and append `BP-10` to `docs/SECURITY.md` Hard Rules.
+    - If **no**: record nothing; AUDIT will report `BP-10` as `[MISSING]` later.
 - docs/TESTING.md — ask if non-default test strategy
 - docs/DESIGN.md, docs/BRAND.md, docs/UX.md — only on explicit user request or when artifacts exist to capture
 - CONTRIBUTING.md — ask if public/open-source and accepting contributions. Scaffold from `templates/CONTRIBUTING.md`, resolving `%project_name%`, `%repo_name%`, and `%upstream_url%` placeholders. If `REPORTING.md` will also be created, include the cross-link. If lint/format commands were detected in Step 1, add a note in the "Writing Code" section referencing those commands.
@@ -257,3 +270,6 @@ Do not optimize for token count during INIT at the expense of accuracy. Use the 
 - Does not pad templates with assumptions about the framework
 - Does not create Tier 2/3 docs the user didn't agree to
 - Does not run AUDIT or CONSULT checks during scaffolding
+- Does not install hooks or CI without that question being answered yes
+- Does not install hooks or CI without that question being answered yes
+- Does not install hooks or CI without that question being answered yes
